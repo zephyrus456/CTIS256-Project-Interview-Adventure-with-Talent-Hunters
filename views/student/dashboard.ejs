@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-4">Welcome, <%= student.name %></h1>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Your application</h2>
+    <ul class="list-unstyled mb-3">
+      <li class="mb-1"><%= profileComplete ? '✅' : '⬜' %> Profile completed (CGPA, interview language, preferred sectors)
+        <% if (!profileComplete) { %> &middot; <a href="/student/profile">complete it</a><% } %></li>
+      <li class="mb-1"><%= student.cv_filename ? '✅' : '⬜' %> CV uploaded</li>
+      <li class="mb-1"><%= student.evaluation_score !== null ? '✅' : '⬜' %> Evaluated by the Career Center</li>
+      <li><%= finalized ? '✅' : '⬜' %> Matching results announced <% if (finalized) { %>&middot; <a href="/student/results">see results</a><% } %></li>
+    </ul>
+    <p class="small text-muted mb-0">Application deadline: <%= deadline ? deadline.replace('T', ' ') : 'not set yet' %></p>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">CV</h2>
+    <% if (student.cv_filename) { %>
+      <p>Current CV uploaded on <%= student.cv_uploaded_at %>. <a href="/student/cv">Download</a></p>
+    <% } else { %>
+      <p class="text-muted">You have not uploaded a CV yet. Uploading your CV submits your application.</p>
+    <% } %>
+    <% if (beforeDeadline) { %>
+      <form action="/student/cv" method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+        <div class="mb-2">
+          <label class="form-label" for="cv"><%= student.cv_filename ? 'Replace CV' : 'Upload CV' %> (PDF only, max 5 MB)</label>
+          <input type="file" class="form-control" id="cv" name="cv" accept="application/pdf,.pdf" required>
+        </div>
+        <button class="btn btn-primary"><%= student.cv_filename ? 'Replace' : 'Upload' %></button>
+      </form>
+    <% } else { %>
+      <div class="alert alert-warning mb-0">The application deadline has passed. The CV can no longer be changed.</div>
+    <% } %>
+  </div></div></div>
+</div>
+<%- include('../partials/footer') %>

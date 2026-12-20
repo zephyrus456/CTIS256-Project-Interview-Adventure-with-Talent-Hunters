@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Assigned students</h1>
+<% if (!finalized) { %>
+  <div class="alert alert-info">Matching has not been finalized yet. Your assigned students will be listed here afterwards.</div>
+<% } else if (!students.length) { %>
+  <div class="alert alert-secondary">No students were matched with your company.</div>
+<% } else { %>
+  <input type="search" class="form-control mb-2 table-search" data-table="assigned-table" placeholder="Search students...">
+  <div class="table-responsive">
+  <table class="table table-hover align-middle bg-white" id="assigned-table">
+    <thead><tr><th>Name</th><th>Department</th><th>CGPA</th><th>Interview language</th><th>Preferred sectors</th><th>Email</th><th>CV</th></tr></thead>
+    <tbody>
+      <% students.forEach(s => { %>
+        <tr>
+          <td><%= s.name %> <%= s.surname %></td>
+          <td><%= s.department_name %></td>
+          <td><%= s.cgpa ?? '-' %></td>
+          <td><%= s.interview_language || '-' %></td>
+          <td class="small"><%= s.sectors.join(', ') %></td>
+          <td><a href="mailto:<%= s.email %>"><%= s.email %></a></td>
+          <td><a class="btn btn-sm btn-outline-primary" href="/company/students/<%= s.id %>/cv">Download CV</a></td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>

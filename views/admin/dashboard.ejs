@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-4">Administrator dashboard</h1>
+
+<div class="row g-3 mb-4">
+  <% [['Students', totals.total_students], ['Applications (CV uploaded)', totals.applied_students], ['Companies', totals.total_companies], ['Matched students', totals.matched_students]].forEach(([label, value]) => { %>
+    <div class="col-6 col-lg-3">
+      <div class="card stat-card h-100"><div class="card-body">
+        <div class="text-muted small"><%= label %></div>
+        <div class="fs-3 fw-bold"><%= value %></div>
+      </div></div>
+    </div>
+  <% }) %>
+</div>
+
+<div class="row g-3">
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5">Application deadline</h2>
+      <p class="text-muted small">Students can upload or replace their CV until this date and time.</p>
+      <form action="/admin/deadline" method="post" class="row g-2 align-items-end">
+        <div class="col-sm-8">
+          <label class="form-label" for="application_deadline">Deadline</label>
+          <input type="datetime-local" class="form-control" id="application_deadline" name="application_deadline" value="<%= deadline || '' %>">
+        </div>
+        <div class="col-sm-4"><button class="btn btn-primary w-100">Save</button></div>
+      </form>
+      <p class="small mt-2 mb-0"><%= deadline ? 'Current deadline: ' + deadline.replace('T', ' ') : 'No deadline set (uploads are open).' %></p>
+    </div></div>
+  </div>
+  <div class="col-lg-6">
+    <div class="card h-100"><div class="card-body">
+      <h2 class="h5">Matching status</h2>
+      <% if (finalized) { %>
+        <p><span class="badge text-bg-success">Finalized</span> Students and companies can see their results.</p>
+      <% } else { %>
+        <p><span class="badge text-bg-warning">Not finalized</span> <%= totals.total_matches %> suggested matches so far.</p>
+      <% } %>
+      <a href="/admin/matching" class="btn btn-outline-primary">Go to matching</a>
+      <a href="/admin/reports" class="btn btn-outline-secondary">View reports</a>
+    </div></div>
+  </div>
+</div>
+<%- include('../partials/footer') %>

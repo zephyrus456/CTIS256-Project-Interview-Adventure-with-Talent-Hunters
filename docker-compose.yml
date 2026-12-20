@@ -1,0 +1,19 @@
+# Runs the MySQL database for YAMS.
+# The schema in sql/schema.sql is loaded automatically the first time the container starts.
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: yams-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: yams
+      MYSQL_USER: yams
+      MYSQL_PASSWORD: yams123
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - yams-data:/var/lib/mysql
+
+volumes:
+  yams-data:

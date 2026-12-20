@@ -1,0 +1,28 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-4"><%= company.company_name %></h1>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Company profile</h2>
+    <p class="mb-1"><strong>Interview language:</strong> <%= company.interview_language || 'not set' %></p>
+    <p class="text-muted"><%= company.description || 'No description yet.' %></p>
+    <a href="/company/profile" class="btn btn-outline-primary btn-sm">Edit profile</a>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Interview preferences</h2>
+    <p class="mb-1"><strong>Quota:</strong> <%= company.quota %></p>
+    <p class="mb-1"><strong>Minimum CGPA:</strong> <%= company.min_cgpa ?? 'none' %></p>
+    <p class="mb-1"><strong>Preferred departments:</strong> <%= departments.join(', ') || 'not set' %></p>
+    <p><strong>Preferred sectors:</strong> <%= sectors.join(', ') || 'not set' %></p>
+    <a href="/company/preferences" class="btn btn-outline-primary btn-sm">Edit preferences</a>
+  </div></div></div>
+  <div class="col-12"><div class="card"><div class="card-body">
+    <h2 class="h5">Matching</h2>
+    <% if (finalized) { %>
+      <p class="mb-2">Matching has been finalized.</p>
+      <a href="/company/students" class="btn btn-primary btn-sm">View assigned students</a>
+    <% } else { %>
+      <p class="text-muted mb-0">Matching has not been finalized yet. Your assigned students will appear here once the Career Center finalizes the matches.</p>
+    <% } %>
+  </div></div></div>
+</div>
+<%- include('../partials/footer') %>

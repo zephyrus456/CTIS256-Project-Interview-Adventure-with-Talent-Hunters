@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<a href="/admin/students" class="small">&larr; All students</a>
+<h1 class="h3 mb-3 mt-1"><%= student.name %> <%= student.surname %></h1>
+<div class="row g-3">
+  <div class="col-lg-7"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Application</h2>
+    <dl class="row mb-0">
+      <dt class="col-sm-4">Student ID</dt><dd class="col-sm-8"><%= student.student_no %></dd>
+      <dt class="col-sm-4">Email</dt><dd class="col-sm-8"><%= student.email %></dd>
+      <dt class="col-sm-4">Phone</dt><dd class="col-sm-8"><%= student.phone || '-' %></dd>
+      <dt class="col-sm-4">Department</dt><dd class="col-sm-8"><%= student.department_name %></dd>
+      <dt class="col-sm-4">CGPA</dt><dd class="col-sm-8"><%= student.cgpa ?? '-' %></dd>
+      <dt class="col-sm-4">Interview language</dt><dd class="col-sm-8"><%= student.interview_language || '-' %></dd>
+      <dt class="col-sm-4">Preferred sectors</dt><dd class="col-sm-8"><%= sectors.join(', ') || '-' %></dd>
+      <dt class="col-sm-4">CV</dt>
+      <dd class="col-sm-8">
+        <% if (student.cv_filename) { %>
+          <a href="/admin/students/<%= student.id %>/cv" class="btn btn-sm btn-outline-primary">Download CV (PDF)</a>
+          <span class="small text-muted ms-1">uploaded <%= student.cv_uploaded_at %></span>
+        <% } else { %><span class="text-muted">Not uploaded</span><% } %>
+      </dd>
+      <dt class="col-sm-4">Matched with</dt><dd class="col-sm-8"><%= matches.map(c => c.company_name).join(', ') || '-' %></dd>
+    </dl>
+  </div></div></div>
+  <div class="col-lg-5"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Evaluation score</h2>
+    <p class="small text-muted">0 = weakest, 100 = strongest. Used by the matching algorithm to rank students.</p>
+    <form action="/admin/students/<%= student.id %>/evaluate" method="post" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="evaluation_score">Score (0-100)</label>
+        <input type="number" class="form-control <%= errors.evaluation_score ? 'is-invalid' : '' %>" id="evaluation_score" name="evaluation_score" min="0" max="100" step="1" value="<%= values.evaluation_score %>" required>
+        <%- include('../partials/error', { e: errors.evaluation_score }) %>
+      </div>
+      <button class="btn btn-primary">Save score</button>
+    </form>
+  </div></div></div>
+</div>
+<%- include('../partials/footer') %>

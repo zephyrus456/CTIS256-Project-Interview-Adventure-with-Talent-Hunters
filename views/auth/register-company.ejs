@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h3 mb-3">Company representative registration</h1>
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/register/company" method="post" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="company_name">Company name</label>
+            <input class="form-control <%= errors.company_name ? 'is-invalid' : '' %>" id="company_name" name="company_name" value="<%= values.company_name || '' %>" required maxlength="150">
+            <%- include('../partials/error', { e: errors.company_name }) %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="rep_name">Representative name</label>
+            <input class="form-control <%= errors.rep_name ? 'is-invalid' : '' %>" id="rep_name" name="rep_name" value="<%= values.rep_name || '' %>" required maxlength="150">
+            <%- include('../partials/error', { e: errors.rep_name }) %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input type="email" class="form-control <%= errors.email ? 'is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>" required>
+            <%- include('../partials/error', { e: errors.email }) %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" class="form-control <%= errors.password ? 'is-invalid' : '' %>" id="password" name="password" required minlength="6">
+            <div class="form-text">At least 6 characters.</div>
+            <%- include('../partials/error', { e: errors.password }) %>
+          </div>
+          <button class="btn btn-primary w-100">Register</button>
+        </form>
+      </div>
+    </div>
+    <p class="text-center mt-3 small">Already registered? <a href="/login">Log in</a></p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

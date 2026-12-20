@@ -1,0 +1,31 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Companies</h1>
+  <a href="/admin/companies/new" class="btn btn-primary">Add company</a>
+</div>
+<input type="search" class="form-control mb-2 table-search" data-table="companies-table" placeholder="Search companies...">
+<div class="table-responsive">
+<table class="table table-hover align-middle bg-white" id="companies-table">
+  <thead><tr><th>Company</th><th>Representative</th><th>Email</th><th>Language</th><th>Quota</th><th>Matches</th><th class="text-end">Actions</th></tr></thead>
+  <tbody>
+    <% companies.forEach(c => { %>
+      <tr>
+        <td><a href="/admin/companies/<%= c.id %>"><%= c.company_name %></a></td>
+        <td><%= c.rep_name %></td>
+        <td><%= c.email %></td>
+        <td><%= c.interview_language || '-' %></td>
+        <td><%= c.quota %></td>
+        <td><%= c.match_count %></td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-outline-primary" href="/admin/companies/<%= c.id %>/edit">Edit</a>
+          <form action="/admin/companies/<%= c.id %>/delete" method="post" class="d-inline" data-confirm="Delete &quot;<%= c.company_name %>&quot; and its matches?">
+            <button class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </td>
+      </tr>
+    <% }) %>
+    <% if (!companies.length) { %><tr><td colspan="7" class="text-muted">No companies yet.</td></tr><% } %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

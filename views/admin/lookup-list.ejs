@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-4"><%= plural %></h1>
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card"><div class="card-body">
+      <h2 class="h5">Add <%= label.toLowerCase() %></h2>
+      <form action="<%= basePath %>" method="post" class="needs-validation" novalidate>
+        <div class="mb-3">
+          <label class="form-label" for="name"><%= label %> name</label>
+          <input class="form-control <%= errors.name ? 'is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" required maxlength="150">
+          <%- include('../partials/error', { e: errors.name }) %>
+        </div>
+        <button class="btn btn-primary">Add</button>
+      </form>
+    </div></div>
+  </div>
+  <div class="col-lg-8">
+    <input type="search" class="form-control mb-2 table-search" data-table="lookup-table" placeholder="Search <%= plural.toLowerCase() %>...">
+    <table class="table table-hover align-middle bg-white" id="lookup-table">
+      <thead><tr><th>Name</th><th class="text-end">Actions</th></tr></thead>
+      <tbody>
+        <% items.forEach(item => { %>
+          <tr>
+            <td><%= item.name %></td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-primary" href="<%= basePath %>/<%= item.id %>/edit">Edit</a>
+              <form action="<%= basePath %>/<%= item.id %>/delete" method="post" class="d-inline" data-confirm="Delete &quot;<%= item.name %>&quot;?">
+                <button class="btn btn-sm btn-outline-danger">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+        <% if (!items.length) { %><tr><td colspan="2" class="text-muted">No <%= plural.toLowerCase() %> yet.</td></tr><% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
+<%- include('../partials/footer') %>

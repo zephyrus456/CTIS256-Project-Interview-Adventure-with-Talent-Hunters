@@ -1,0 +1,10 @@
+body { background: #f5f7fb; }
+.navbar-yams { background: linear-gradient(90deg, #1d3557, #2a5d9f); }
+.card { border: 0; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.stat-card { border-left: 4px solid #2a5d9f; }
+.table { box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
+.table thead th { background: #eef2f8; font-weight: 600; }
+legend.form-label { font-weight: 500; }
+@media print {
+  .navbar, footer, .toast-container { display: none !important; }
+}

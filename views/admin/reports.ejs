@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Reports</h1>
+  <button class="btn btn-outline-secondary d-print-none" onclick="window.print()">Print</button>
+</div>
+
+<div class="row g-3 mb-4">
+  <% [['Total students', totals.total_students], ['Total companies', totals.total_companies], ['Matched students', totals.matched_students],
+      ['Unmatched students', totals.total_students - totals.matched_students], ['Total matches', totals.total_matches],
+      ['Remaining quota', totals.total_quota - totals.total_matches]].forEach(([label, value]) => { %>
+    <div class="col-6 col-md-4 col-xl-2">
+      <div class="card stat-card h-100"><div class="card-body">
+        <div class="text-muted small"><%= label %></div>
+        <div class="fs-4 fw-bold"><%= value %></div>
+      </div></div>
+    </div>
+  <% }) %>
+</div>
+
+<h2 class="h5">Remaining quotas</h2>
+<table class="table table-sm bg-white mb-4">
+  <thead><tr><th>Company</th><th>Quota</th><th>Matched</th><th>Remaining</th></tr></thead>
+  <tbody>
+    <% quotas.forEach(q => { %><tr><td><%= q.company_name %></td><td><%= q.quota %></td><td><%= q.used %></td><td><%= q.remaining %></td></tr><% }) %>
+  </tbody>
+</table>
+
+<h2 class="h5">Department statistics</h2>
+<table class="table table-sm bg-white mb-4">
+  <thead><tr><th>Department</th><th>Students</th><th>Applied (CV)</th><th>Matched</th><th>Average CGPA</th></tr></thead>
+  <tbody>
+    <% departments.forEach(d => { %><tr><td><%= d.name %></td><td><%= d.students %></td><td><%= d.applied || 0 %></td><td><%= d.matched || 0 %></td><td><%= d.avg_cgpa ?? '-' %></td></tr><% }) %>
+  </tbody>
+</table>
+
+<h2 class="h5">Sector statistics</h2>
+<table class="table table-sm bg-white">
+  <thead><tr><th>Sector</th><th>Interested students</th><th>Companies</th><th>Total quota</th><th>Matches</th></tr></thead>
+  <tbody>
+    <% sectors.forEach(s => { %><tr><td><%= s.name %></td><td><%= s.interested_students %></td><td><%= s.companies %></td><td><%= s.quota %></td><td><%= s.matches %></td></tr><% }) %>
+  </tbody>
+</table>
+<%- include('../partials/footer') %>

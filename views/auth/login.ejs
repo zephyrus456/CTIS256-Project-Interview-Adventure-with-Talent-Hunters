@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="text-center mb-4">
+      <h1 class="h3 fw-bold">Interview Adventure with Talent Hunters</h1>
+      <p class="text-muted">Log in to YAMS</p>
+    </div>
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <% if (errors.form) { %><div class="alert alert-danger"><%= errors.form %></div><% } %>
+        <form action="/login" method="post" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="role">I am a</label>
+            <select class="form-select <%= errors.role ? 'is-invalid' : '' %>" id="role" name="role" required>
+              <option value="student" <%= values.role === 'student' ? 'selected' : '' %>>Student</option>
+              <option value="company" <%= values.role === 'company' ? 'selected' : '' %>>Company representative</option>
+              <option value="admin" <%= values.role === 'admin' ? 'selected' : '' %>>Administrator (Career Center)</option>
+            </select>
+            <%- include('../partials/error', { e: errors.role }) %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input type="email" class="form-control <%= errors.email ? 'is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>" required>
+            <%- include('../partials/error', { e: errors.email }) %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" class="form-control <%= errors.password ? 'is-invalid' : '' %>" id="password" name="password" required>
+            <%- include('../partials/error', { e: errors.password }) %>
+          </div>
+          <button class="btn btn-primary w-100">Log in</button>
+        </form>
+      </div>
+    </div>
+    <p class="text-center mt-3 small">
+      New here? <a href="/register/student">Register as a student</a> or <a href="/register/company">register your company</a>.
+    </p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

@@ -1,0 +1,36 @@
+<%- include('../partials/header') %>
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0"><%= company.company_name %></h1>
+  <a href="/admin/companies/<%= company.id %>/edit" class="btn btn-outline-primary">Edit</a>
+</div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Information</h2>
+    <dl class="row mb-0">
+      <dt class="col-sm-4">Representative</dt><dd class="col-sm-8"><%= company.rep_name %></dd>
+      <dt class="col-sm-4">Email</dt><dd class="col-sm-8"><%= company.email %></dd>
+      <dt class="col-sm-4">Website</dt><dd class="col-sm-8"><%= company.website || '-' %></dd>
+      <dt class="col-sm-4">Phone</dt><dd class="col-sm-8"><%= company.phone || '-' %></dd>
+      <dt class="col-sm-4">Address</dt><dd class="col-sm-8"><%= company.address || '-' %></dd>
+      <dt class="col-sm-4">Interview language</dt><dd class="col-sm-8"><%= company.interview_language || '-' %></dd>
+      <dt class="col-sm-4">Description</dt><dd class="col-sm-8"><%= company.description || '-' %></dd>
+    </dl>
+  </div></div></div>
+  <div class="col-lg-6"><div class="card h-100"><div class="card-body">
+    <h2 class="h5">Interview preferences</h2>
+    <dl class="row mb-0">
+      <dt class="col-sm-5">Interview quota</dt><dd class="col-sm-7"><%= company.quota %></dd>
+      <dt class="col-sm-5">Minimum CGPA</dt><dd class="col-sm-7"><%= company.min_cgpa ?? 'None' %></dd>
+      <dt class="col-sm-5">Preferred departments</dt><dd class="col-sm-7"><%= departments.join(', ') || '-' %></dd>
+      <dt class="col-sm-5">Preferred sectors</dt><dd class="col-sm-7"><%= sectors.join(', ') || '-' %></dd>
+    </dl>
+  </div></div></div>
+  <div class="col-12"><div class="card"><div class="card-body">
+    <h2 class="h5">Matched students (<%= students.length %>/<%= company.quota %>)</h2>
+    <ul class="mb-0">
+      <% students.forEach(s => { %><li><a href="/admin/students/<%= s.id %>"><%= s.name %> <%= s.surname %></a> (<%= s.department_name %>)</li><% }) %>
+      <% if (!students.length) { %><li class="text-muted">None</li><% } %>
+    </ul>
+  </div></div></div>
+</div>
+<%- include('../partials/footer') %>

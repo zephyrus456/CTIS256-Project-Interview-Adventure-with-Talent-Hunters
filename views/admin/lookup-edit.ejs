@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<div class="row justify-content-center"><div class="col-md-6">
+  <h1 class="h3 mb-3">Edit <%= label.toLowerCase() %></h1>
+  <div class="card"><div class="card-body">
+    <form action="<%= basePath %>/<%= item.id %>" method="post" class="needs-validation" novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="name"><%= label %> name</label>
+        <input class="form-control <%= errors.name ? 'is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" required maxlength="150">
+        <%- include('../partials/error', { e: errors.name }) %>
+      </div>
+      <button class="btn btn-primary">Update</button>
+      <a href="<%= basePath %>" class="btn btn-link">Cancel</a>
+    </form>
+  </div></div>
+</div></div>
+<%- include('../partials/footer') %>

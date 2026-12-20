@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | YAMS</title>
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+<nav class="navbar navbar-expand-lg navbar-dark navbar-yams">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="/">YAMS</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto">
+        <% if (currentUser && currentUser.role === 'admin') { %>
+          <li class="nav-item"><a class="nav-link" href="/admin">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/departments">Departments</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/sectors">Sectors</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/companies">Companies</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/students">Students</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/matching">Matching</a></li>
+          <li class="nav-item"><a class="nav-link" href="/admin/reports">Reports</a></li>
+        <% } else if (currentUser && currentUser.role === 'student') { %>
+          <li class="nav-item"><a class="nav-link" href="/student">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/student/profile">My profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="/student/results">Matching result</a></li>
+        <% } else if (currentUser && currentUser.role === 'company') { %>
+          <li class="nav-item"><a class="nav-link" href="/company">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="/company/profile">Company profile</a></li>
+          <li class="nav-item"><a class="nav-link" href="/company/preferences">Interview preferences</a></li>
+          <li class="nav-item"><a class="nav-link" href="/company/students">Assigned students</a></li>
+        <% } %>
+      </ul>
+      <% if (currentUser) { %>
+        <span class="navbar-text me-3 small"><%= currentUser.name %> (<%= currentUser.role === 'company' ? 'Company' : currentUser.role === 'admin' ? 'Administrator' : 'Student' %>)</span>
+        <form action="/logout" method="post" class="d-inline">
+          <button class="btn btn-sm btn-outline-light">Log out</button>
+        </form>
+      <% } else { %>
+        <a class="btn btn-sm btn-outline-light me-2" href="/login">Log in</a>
+        <a class="btn btn-sm btn-light" href="/register/student">Register</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<!-- Flash messages are shown as Bootstrap toasts -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+  <% if (flash) { %>
+    <div class="toast align-items-center text-bg-<%= flash.type %> border-0" role="alert" data-bs-delay="5000">
+      <div class="d-flex">
+        <div class="toast-body"><%= flash.message %></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<main class="container py-4 flex-grow-1">

@@ -1,0 +1,64 @@
+<%- include('../partials/header') %>
+<% const chosenSectors = (values.sector_ids || []).map(Number); %>
+<div class="row justify-content-center"><div class="col-lg-8">
+  <h1 class="h3 mb-3">My profile</h1>
+  <div class="card"><div class="card-body p-4">
+    <p class="small text-muted">Student ID: <strong><%= student.student_no %></strong> &middot; Email: <strong><%= student.email %></strong></p>
+    <form action="/student/profile" method="post" class="needs-validation" novalidate>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="name">Name</label>
+          <input class="form-control <%= errors.name ? 'is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" required maxlength="100">
+          <%- include('../partials/error', { e: errors.name }) %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="surname">Surname</label>
+          <input class="form-control <%= errors.surname ? 'is-invalid' : '' %>" id="surname" name="surname" value="<%= values.surname || '' %>" required maxlength="100">
+          <%- include('../partials/error', { e: errors.surname }) %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="department_id">Department</label>
+          <select class="form-select <%= errors.department_id ? 'is-invalid' : '' %>" id="department_id" name="department_id" required>
+            <option value="">Choose...</option>
+            <% departments.forEach(d => { %><option value="<%= d.id %>" <%= String(values.department_id) === String(d.id) ? 'selected' : '' %>><%= d.name %></option><% }) %>
+          </select>
+          <%- include('../partials/error', { e: errors.department_id }) %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="phone">Phone (optional)</label>
+          <input class="form-control <%= errors.phone ? 'is-invalid' : '' %>" id="phone" name="phone" value="<%= values.phone || '' %>" pattern="[0-9+()\-\s]{7,20}">
+          <%- include('../partials/error', { e: errors.phone }) %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="cgpa">CGPA</label>
+          <input type="number" class="form-control <%= errors.cgpa ? 'is-invalid' : '' %>" id="cgpa" name="cgpa" value="<%= values.cgpa ?? '' %>" min="0" max="4" step="0.01" required>
+          <%- include('../partials/error', { e: errors.cgpa }) %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="interview_language">Interview language</label>
+          <select class="form-select <%= errors.interview_language ? 'is-invalid' : '' %>" id="interview_language" name="interview_language" required>
+            <option value="">Choose...</option>
+            <% languages.forEach(l => { %><option <%= values.interview_language === l ? 'selected' : '' %>><%= l %></option><% }) %>
+          </select>
+          <%- include('../partials/error', { e: errors.interview_language }) %>
+        </div>
+      </div>
+      <fieldset class="mb-3" data-max-checked="<%= maxSectors %>">
+        <legend class="form-label fs-6">Preferred sectors (choose 1 to <%= maxSectors %>)</legend>
+        <div class="row">
+          <% sectors.forEach(s => { %>
+            <div class="col-sm-6 col-md-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="sector_ids" value="<%= s.id %>" id="sector_<%= s.id %>" <%= chosenSectors.includes(s.id) ? 'checked' : '' %>>
+                <label class="form-check-label" for="sector_<%= s.id %>"><%= s.name %></label>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        <%- include('../partials/error', { e: errors.sector_ids }) %>
+      </fieldset>
+      <button class="btn btn-primary">Save profile</button>
+    </form>
+  </div></div>
+</div></div>
+<%- include('../partials/footer') %>

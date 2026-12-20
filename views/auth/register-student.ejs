@@ -1,0 +1,54 @@
+<%- include('../partials/header') %>
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <h1 class="h3 mb-3">Student registration</h1>
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <form action="/register/student" method="post" class="needs-validation" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="student_no">Student ID</label>
+            <input class="form-control <%= errors.student_no ? 'is-invalid' : '' %>" id="student_no" name="student_no" value="<%= values.student_no || '' %>" required pattern="\d{5,12}">
+            <div class="form-text">Digits only, e.g. 22001234</div>
+            <%- include('../partials/error', { e: errors.student_no }) %>
+          </div>
+          <div class="row">
+            <div class="col-sm-6 mb-3">
+              <label class="form-label" for="name">Name</label>
+              <input class="form-control <%= errors.name ? 'is-invalid' : '' %>" id="name" name="name" value="<%= values.name || '' %>" required maxlength="100">
+              <%- include('../partials/error', { e: errors.name }) %>
+            </div>
+            <div class="col-sm-6 mb-3">
+              <label class="form-label" for="surname">Surname</label>
+              <input class="form-control <%= errors.surname ? 'is-invalid' : '' %>" id="surname" name="surname" value="<%= values.surname || '' %>" required maxlength="100">
+              <%- include('../partials/error', { e: errors.surname }) %>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="email">Bilkent email</label>
+            <input type="email" class="form-control <%= errors.email ? 'is-invalid' : '' %>" id="email" name="email" value="<%= values.email || '' %>" required pattern=".+@([A-Za-z0-9-]+\.)*bilkent\.edu\.tr" placeholder="name.surname@ug.bilkent.edu.tr">
+            <%- include('../partials/error', { e: errors.email }) %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="department_id">Department</label>
+            <select class="form-select <%= errors.department_id ? 'is-invalid' : '' %>" id="department_id" name="department_id" required>
+              <option value="">Choose...</option>
+              <% departments.forEach(d => { %>
+                <option value="<%= d.id %>" <%= String(values.department_id) === String(d.id) ? 'selected' : '' %>><%= d.name %></option>
+              <% }) %>
+            </select>
+            <%- include('../partials/error', { e: errors.department_id }) %>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="password">Password</label>
+            <input type="password" class="form-control <%= errors.password ? 'is-invalid' : '' %>" id="password" name="password" required minlength="6">
+            <div class="form-text">At least 6 characters.</div>
+            <%- include('../partials/error', { e: errors.password }) %>
+          </div>
+          <button class="btn btn-primary w-100">Register</button>
+        </form>
+      </div>
+    </div>
+    <p class="text-center mt-3 small">Already registered? <a href="/login">Log in</a></p>
+  </div>
+</div>
+<%- include('../partials/footer') %>

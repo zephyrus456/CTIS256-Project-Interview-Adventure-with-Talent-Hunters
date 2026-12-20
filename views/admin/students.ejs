@@ -1,0 +1,25 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">Students</h1>
+<p class="text-muted">Open a student to review their application (profile and CV) and give an evaluation score (0-100). The matching algorithm ranks students by this score.</p>
+<input type="search" class="form-control mb-2 table-search" data-table="students-table" placeholder="Search students...">
+<div class="table-responsive">
+<table class="table table-hover align-middle bg-white" id="students-table">
+  <thead><tr><th>Student ID</th><th>Name</th><th>Department</th><th>CGPA</th><th>Language</th><th>CV</th><th>Score</th><th></th></tr></thead>
+  <tbody>
+    <% students.forEach(s => { %>
+      <tr>
+        <td><%= s.student_no %></td>
+        <td><%= s.name %> <%= s.surname %></td>
+        <td><%= s.department_name %></td>
+        <td><%= s.cgpa ?? '-' %></td>
+        <td><%= s.interview_language || '-' %></td>
+        <td><%- s.cv_filename ? '<span class="badge text-bg-success">Uploaded</span>' : '<span class="badge text-bg-secondary">Missing</span>' %></td>
+        <td><%- s.evaluation_score !== null ? s.evaluation_score : '<span class="badge text-bg-warning">Not evaluated</span>' %></td>
+        <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="/admin/students/<%= s.id %>">Review</a></td>
+      </tr>
+    <% }) %>
+    <% if (!students.length) { %><tr><td colspan="8" class="text-muted">No students yet.</td></tr><% } %>
+  </tbody>
+</table>
+</div>
+<%- include('../partials/footer') %>

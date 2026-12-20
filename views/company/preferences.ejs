@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+<% const chosenDeps = (values.department_ids || []).map(Number); const chosenSecs = (values.sector_ids || []).map(Number); %>
+<div class="row justify-content-center"><div class="col-lg-8">
+  <h1 class="h3 mb-3">Interview preferences</h1>
+  <div class="card"><div class="card-body p-4">
+    <form action="/company/preferences" method="post" class="needs-validation" novalidate>
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="quota">Interview quota</label>
+          <input type="number" class="form-control <%= errors.quota ? 'is-invalid' : '' %>" id="quota" name="quota" value="<%= values.quota %>" min="1" max="1000" step="1" required>
+          <div class="form-text">Maximum number of students you will interview.</div>
+          <%- include('../partials/error', { e: errors.quota }) %>
+        </div>
+        <div class="col-md-6 mb-3">
+          <label class="form-label" for="min_cgpa">Minimum CGPA (optional)</label>
+          <input type="number" class="form-control <%= errors.min_cgpa ? 'is-invalid' : '' %>" id="min_cgpa" name="min_cgpa" value="<%= values.min_cgpa %>" min="0" max="4" step="0.01">
+          <%- include('../partials/error', { e: errors.min_cgpa }) %>
+        </div>
+      </div>
+      <fieldset class="mb-3">
+        <legend class="form-label fs-6">Preferred departments</legend>
+        <div class="row">
+          <% departments.forEach(d => { %>
+            <div class="col-md-6">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="department_ids" value="<%= d.id %>" id="dep_<%= d.id %>" <%= chosenDeps.includes(d.id) ? 'checked' : '' %>>
+                <label class="form-check-label" for="dep_<%= d.id %>"><%= d.name %></label>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        <%- include('../partials/error', { e: errors.department_ids }) %>
+      </fieldset>
+      <fieldset class="mb-3">
+        <legend class="form-label fs-6">Preferred sectors</legend>
+        <div class="row">
+          <% sectors.forEach(s => { %>
+            <div class="col-sm-6 col-md-4">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="sector_ids" value="<%= s.id %>" id="sec_<%= s.id %>" <%= chosenSecs.includes(s.id) ? 'checked' : '' %>>
+                <label class="form-check-label" for="sec_<%= s.id %>"><%= s.name %></label>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+        <%- include('../partials/error', { e: errors.sector_ids }) %>
+      </fieldset>
+      <button class="btn btn-primary">Save preferences</button>
+    </form>
+  </div></div>
+</div></div>
+<%- include('../partials/footer') %>

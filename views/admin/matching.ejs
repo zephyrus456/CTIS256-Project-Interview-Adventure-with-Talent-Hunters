@@ -1,0 +1,81 @@
+<%- include('../partials/header') %>
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h1 class="h3 mb-0">Interview matching
+    <% if (finalized) { %><span class="badge text-bg-success fs-6 align-middle">Finalized</span>
+    <% } else { %><span class="badge text-bg-warning fs-6 align-middle">Draft</span><% } %>
+  </h1>
+  <% if (!finalized) { %>
+    <div class="d-flex gap-2">
+      <form action="/admin/matching/run" method="post" data-confirm="Run the matching algorithm? This replaces all current suggestions, including manual changes.">
+        <button class="btn btn-primary">Run matching algorithm</button>
+      </form>
+      <form action="/admin/matching/finalize" method="post" data-confirm="Finalize the matches? Students and companies will see the results and matches can no longer be changed.">
+        <button class="btn btn-success" <%= totalMatches ? '' : 'disabled' %>>Finalize matches</button>
+      </form>
+    </div>
+  <% } %>
+</div>
+
+<div class="alert alert-info small">
+  <strong>How matching works:</strong> for each company, only students who uploaded a CV, share at least one preferred sector with the company,
+  have the company's interview language and meet its minimum CGPA (if set) are eligible. Eligible students are ranked by preferred
+  department first, then evaluation score, then CGPA, and the top students are suggested up to the company's quota.
+  <% if (!finalized) { %>Review the suggestions, add or remove matches by hand, then finalize.<% } %>
+</div>
+
+<% if (!finalized) { %>
+<div class="card mb-4"><div class="card-body">
+  <h2 class="h6">Add a match manually</h2>
+  <form action="/admin/matching/add" method="post" class="row g-2 align-items-end needs-validation" novalidate>
+    <div class="col-md-5">
+      <label class="form-label small" for="student_id">Student</label>
+      <select class="form-select" id="student_id" name="student_id" required>
+        <option value="">Choose a student...</option>
+        <% students.forEach(s => { %><option value="<%= s.id %>"><%= s.surname %>, <%= s.name %> (<%= s.department_name %>, score <%= s.evaluation_score ?? '-' %>)</option><% }) %>
+      </select>
+    </div>
+    <div class="col-md-5">
+      <label class="form-label small" for="company_id">Company</label>
+      <select class="form-select" id="company_id" name="company_id" required>
+        <option value="">Choose a company...</option>
+        <% companies.forEach(c => { %><option value="<%= c.id %>"><%= c.company_name %> (<%= c.match_count %>/<%= c.quota %>)</option><% }) %>
+      </select>
+    </div>
+    <div class="col-md-2"><button class="btn btn-outline-primary w-100">Add</button></div>
+  </form>
+</div></div>
+<% } %>
+
+<% groups.forEach(g => { %>
+  <div class="card mb-3">
+    <div class="card-header d-flex justify-content-between">
+      <strong><%= g.company.company_name %></strong>
+      <span class="small"><%= g.matches.length %> / <%= g.company.quota %> quota used &middot; <%= g.company.interview_language || 'any language' %></span>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-sm mb-0 align-middle">
+        <thead><tr><th class="ps-3">Student</th><th>Department</th><th>CGPA</th><th>Score</th><th>Source</th><th></th></tr></thead>
+        <tbody>
+          <% g.matches.forEach(m => { %>
+            <tr>
+              <td class="ps-3"><a href="/admin/students/<%= m.student_id %>"><%= m.name %> <%= m.surname %></a></td>
+              <td><%= m.department_name %></td>
+              <td><%= m.cgpa ?? '-' %></td>
+              <td><%= m.evaluation_score ?? '-' %></td>
+              <td><%= m.is_manual ? 'Manual' : 'Algorithm' %></td>
+              <td class="text-end pe-3">
+                <% if (!finalized) { %>
+                  <form action="/admin/matching/<%= m.id %>/delete" method="post" class="d-inline">
+                    <button class="btn btn-sm btn-outline-danger">Remove</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+          <% if (!g.matches.length) { %><tr><td colspan="6" class="ps-3 text-muted">No matches.</td></tr><% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+<% }) %>
+<%- include('../partials/footer') %>

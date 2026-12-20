@@ -1,0 +1,21 @@
+<%- include('../partials/header') %>
+<h1 class="h3 mb-3">My matching result</h1>
+<% if (!finalized) { %>
+  <div class="alert alert-info">Matching results have not been announced yet. Please check back after the Career Center finalizes the matching.</div>
+<% } else if (!companies.length) { %>
+  <div class="alert alert-secondary">Unfortunately you were not matched with any company this time.</div>
+<% } else { %>
+  <p>Congratulations! You have been matched with the following <%= companies.length === 1 ? 'company' : companies.length + ' companies' %> for an interview:</p>
+  <div class="row g-3">
+    <% companies.forEach(c => { %>
+      <div class="col-md-6"><div class="card h-100"><div class="card-body">
+        <h2 class="h5"><%= c.company_name %></h2>
+        <p class="small text-muted mb-2"><%= c.sectors.join(', ') %> &middot; Interview in <%= c.interview_language || '-' %></p>
+        <p><%= c.description || '' %></p>
+        <p class="small mb-0">Contact: <%= c.rep_name %> (<a href="mailto:<%= c.email %>"><%= c.email %></a>)
+          <% if (c.website) { %> &middot; <a href="<%= c.website %>" target="_blank" rel="noopener">Website</a><% } %></p>
+      </div></div></div>
+    <% }) %>
+  </div>
+<% } %>
+<%- include('../partials/footer') %>
