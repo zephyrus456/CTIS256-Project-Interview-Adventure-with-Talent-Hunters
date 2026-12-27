@@ -1,1 +1,3 @@
 node_modules/
+uploads/cvs/*.pdf
+!uploads/cvs/*_seed.pdf
